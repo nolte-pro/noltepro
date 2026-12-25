@@ -117,7 +117,7 @@ footer{padding:48px 0 40px;color:var(--mut);font-size:14px}
 </nav></div></header>
 
 <div class="hero" id="top"><div class="bg"></div><div class="wrap">
-<div class="kicker">Официальная программа 2027 · Фабрика Nolte Küchen, Лёне и Мелле</div>
+<div class="kicker">Официальная программа 2026 · Фабрика Nolte Küchen, Лёне и Мелле</div>
 <h1>Living in the kitchen.<br>Комплектуем объекты целиком — и считаем объёмы за минуты</h1>
 <p>Кухни, прихожие, гостиные, гардеробные и шкафы для всей квартиры — одной фабрикой, в одном стиле, с заводской гарантией. Онлайн-консультант считает любой объём по-квартирно: от 10 студий до 500+ квартир в жилом комплексе.</p>
 <div class="btns">
@@ -454,10 +454,25 @@ function sendReq(){
  document.getElementById('rq-status').textContent='Заявка принята. Проектный отдел свяжется с вами в рабочее время.';
 }
 
+const VOICE_CHANNEL=''; // <- channel-id голосового приложения из AI Studio: впишите сюда и перезалейте сайт
+let voiceTried=false;
+function ensureVoiceWidget(){
+ if(voiceTried||!VOICE_CHANNEL)return;
+ voiceTried=true;
+ const s=document.createElement('script');
+ s.src='https://widget.aistudio.yandexcloud.net/scripts/widget-loader.js?channel-id='+VOICE_CHANNEL;
+ s.async=true;
+ document.body.appendChild(s);
+}
 function openVoice(){
  const st=document.getElementById('v-status');
  if(typeof window.startVoiceConsultant==='function'){window.startVoiceConsultant();return}
- st.textContent='Голосовой канал подключается. Пока напишите консультанту в чат — кнопка в правом нижнем углу страницы.';
+ if(VOICE_CHANNEL){
+  ensureVoiceWidget();
+  st.textContent='Голосовой канал загружается. Если окно не открылось за пару секунд — напишите консультанту в чат в правом нижнем углу.';
+ } else {
+  st.textContent='Голосовой канал включается после публикации. Лучший путь прямо сейчас — Алиса: скажите ей «Алиса, запусти навык нольте». Или напишите консультанту в чат в правом нижнем углу страницы.';
+ }
 }
 function copyPhrase(){
  const t='Алиса, запусти навык нольте';
@@ -478,4 +493,4 @@ function copyPhrase(){
     src="https://widget.aistudio.yandexcloud.net/scripts/widget-loader.js?channel-id=aac213s7rd8h1ed8qv3n"
     async
   ></script>
-<script src="chat.js" defer></script></body>
+</body>
