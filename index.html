@@ -691,9 +691,10 @@ function copyPhrase(){
     chatContainerSelector: ['#chat-container', '#chat-widget', '.chat-widget', '#chat', '#chat-window', '#chatWindow', '.chat-container', '.ai-chat'],
     chatOpenSelector: ['#chat-open', '.chat-fab', '[data-chat-open]', '#chatOpen'],
     voiceContainerSelector: ['#voice-widget', '.voice-widget', '#voice-container', '[data-voice-widget]', '#voiceWidget'],
+
     voiceTriggerSelector: ['#voice-widget-button', '[data-voice-start]', '#voiceStart', '.voice-call-button', '#voiceButton'],
-    uploadEndpoint: '/webhook',
-    chatEndpoint: '/api/chat'
+    uploadEndpoint: 'https://voice.noltepro.ru/webhook',
+    chatEndpoint: 'https://voice.noltepro.ru/api/chat'
   };
   if (window.NOLTE_UNIFIED_CONFIG) {
     for (var k in window.NOLTE_UNIFIED_CONFIG) {
