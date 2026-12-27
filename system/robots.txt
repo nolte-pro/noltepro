@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /agents/
+Disallow: /api/
+Disallow: /uploads/
+
+Sitemap: https://noltepro.ru/system/sitemap.xml

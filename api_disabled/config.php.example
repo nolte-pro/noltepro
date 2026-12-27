@@ -1,0 +1,17 @@
+<?php
+// Скопируйте в config.php и заполните. Файл config.php в git не коммитить.
+
+return [
+    // Почта проектного отдела — сюда уходят запросы категорий и заявки
+    'manager_email' => 'shpak@nolte-kuechen.ru',
+
+    // ИИ-сервис для консультантов (текст и голос)
+    'ai_api_url'  => 'https://',
+    'ai_api_key'  => '',
+    'ai_model'    => '',
+
+    // Промпты и база знаний (пути относительно корня сайта)
+    'prompt_text'  => __DIR__ . '/../agents/prompts/text-consultant.md',
+    'prompt_voice' => __DIR__ . '/../agents/prompts/voice-consultant.md',
+    'knowledge'    => __DIR__ . '/../agents/knowledge/Nolte_baza_znaniy_2026.md',
+];

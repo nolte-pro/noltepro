@@ -1,0 +1,20 @@
+# noltepro.ru — базовые правила
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+# Кэш статики
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+</IfModule>
+
+# Закрытая зона ИИ-консультантов: база знаний, промпты, цены категорий
+<DirectoryMatch "^/.*/agents/">
+  Require all denied
+</DirectoryMatch>
+
+# Запрет листинга директорий
+Options -Indexes
