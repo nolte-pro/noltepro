@@ -1,0 +1,7 @@
+.aider*
+ssh-keys.txt
+user-data.txt
+panel_code.txt
+index_backup_*.html
+agents_disabled
+api_disabled

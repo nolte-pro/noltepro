@@ -1,5 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ru"><head>
+    <meta name="description" content="Nolte Küchen — комплектация объектов под ключ: кухни для новостроек и ЖК, проектная работа, доставка и монтаж. ООО «Нольте Сервис», Москва.">
+    <meta property="og:title" content="Nolte Küchen — комплектация объектов под ключ">
+    <meta property="og:description" content="Кухни Nolte Küchen для новостроек и ЖК: проектная работа, доставка, монтаж. Москва.">
+    <meta property="og:url" content="https://noltepro.ru/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nolte Küchen — комплектация объектов под ключ | Нольте Сервис</title>
 <style>
 :root{--bg:#141210;--panel:#1d1a17;--panel2:#26221d;--line:#3a332b;--gold:#c9a76a;--gold2:#e6d2a8;--tx:#f1ece2;--mut:#b7ac9c;--ser:'Georgia','Times New Roman',serif}
@@ -569,7 +575,89 @@ function copyPhrase(){
 #authbox form input:focus, #authbox form select:focus, #authbox form textarea:focus{
   outline:none;border-bottom-color:var(--gold)}
 #request form .status, #authbox form .status{margin-top:6px}
-</style>
+
+/* === УВЕЛИЧЕНИЕ ОКНА ЧАТА (28.12) === */
+#nu-panel {
+  position: fixed !important;
+  top: 4vh !important;
+  right: 2vw !important;
+  width: min(640px, 96vw) !important;
+  height: min(88vh, 920px) !important;
+  max-height: 88vh !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 60px rgba(0,0,0,.45) !important;
+  z-index: 99999 !important;
+}
+#nu-chat-stream {
+  max-height: none !important;
+  flex: 1 1 auto !important;
+}
+#nu-chat-input { font-size: 15px !important; }
+@media (max-width: 720px) {
+  #nu-panel {
+    top: 0 !important; right: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-height: none !important; border-radius: 0 !important;
+  }
+}
+/* === КОМПАКТНАЯ ВЕРХНЯЯ ПАНЕЛЬ ЧАТА (28.12) === */
+/* Вкладки и кнопки внутри панели — компактнее */
+#nu-panel button {
+  padding: 4px 10px !important;
+  font-size: 12.5px !important;
+  min-height: 0 !important;
+}
+/* Карточки консультантов — в плотный ряд, не столб */
+#nu-agents {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  padding: 6px 8px !important;
+  max-height: 140px !important;
+  overflow-y: auto !important;
+}
+#nu-agents > * {
+  padding: 5px 9px !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+}
+#nu-agents small, #nu-agents .about {
+  font-size: 11px !important;
+}
+/* Диалоговое окно — больше воздуха под сообщениями */
+#nu-chat-stream { padding: 8px 12px !important; }
+/* === ЧАТ РАЗВОРАЧИВАЕТСЯ ПОЛНОСТЬЮ (28.12) === */
+#nu-panel {
+  display: flex !important;
+  flex-direction: column !important;
+}
+/* Карточки консультантов — одна тонкая строка с прокруткой вбок */
+#nu-agents {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  padding: 4px 6px !important;
+  max-height: 40px !important;
+  overflow-y: hidden !important;
+  overflow-x: auto !important;
+}
+#nu-agents > * {
+  white-space: nowrap !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+}
+#nu-agents small, #nu-agents .about { display: none !important; }
+/* Заголовки и описания в шапке панели — в одну строчку, мелко */
+#nu-panel h1, #nu-panel h2, #nu-panel h3, #nu-panel h4 {
+  font-size: 14px !important;
+  margin: 2px 0 !important;
+}
+#nu-panel p {
+  font-size: 12px !important;
+  margin: 2px 0 !important;
+  line-height: 1.35 !important;
+}</style>
 
 <div id="nu-root">
   <button id="nu-launcher" type="button" aria-expanded="false" aria-controls="nu-panel" aria-label="Единый помощник">
@@ -579,7 +667,17 @@ function copyPhrase(){
     <header id="nu-head">
       <span class="nu-title">Единая панель помощников</span>
       <button id="nu-close" type="button" aria-label="Закрыть панель">&times;</button>
-    </header>
+        <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Nolte Küchen",
+      "url": "https://noltepro.ru/",
+      "address": { "@type": "PostalAddress", "addressLocality": "Москва", "addressCountry": "RU" },
+      "parentOrganization": { "@type": "Organization", "name": "ООО «Нольте Сервис»" }
+    }
+    </script>
+</header>
     <nav id="nu-tabs" role="tablist">
       <button class="nu-tab-btn" type="button" data-tab="chat" aria-selected="true">Диалог</button>
       <button class="nu-tab-btn" type="button" data-tab="voice" aria-selected="false">Голос</button>
@@ -1273,5 +1371,87 @@ function copyPhrase(){
   });
 })();
 </script>
+
+<script>
+/* === ПЕРЕНОС И ПЕРЕПИСКА БЛОКА ПОДСКАЗКИ v6 (28.12) === */
+(function(){
+  function norm(t){ return (t || '').replace(/\s+/g, ' ').toLowerCase(); }
+  function matches(el, words){
+    var t = norm(el.textContent);
+    for (var i = 0; i < words.length; i++){ if (t.indexOf(words[i]) !== -1) return true; }
+    return false;
+  }
+  function hintBlocks(){
+    var out = [], all = document.querySelectorAll('div, section');
+    for (var i = 0; i < all.length; i++){
+      var el = all[i];
+      if (norm(el.textContent).indexOf('как работать с панелью') !== -1){
+        var inner = el.querySelectorAll('div');
+        var smallest = true;
+        for (var j = 0; j < inner.length; j++){
+          if (norm(inner[j].textContent).indexOf('как работать с панелью') !== -1){ smallest = false; break; }
+        }
+        if (smallest) out.push(el);
+      }
+    }
+    return out;
+  }
+  function faqBlock(){
+    var cands = document.querySelectorAll('div, section, h1, h2, h3, h4, p');
+    var best = null;
+    for (var i = 0; i < cands.length; i++){
+      var el = cands[i];
+      if (matches(el, ['частые вопросы', 'сколько стоит кухня', 'замерщик'])){
+        if (!best || el.textContent.length < best.textContent.length) best = el;
+      }
+    }
+    return best;
+  }
+  function apply(){
+    var hints = hintBlocks();
+    for (var i = 0; i < hints.length - 1; i++){ hints[i].remove(); }
+    var hint = hints[hints.length - 1] || null;
+    var faq = faqBlock();
+    if (!hint && faq){
+      faq.innerHTML =
+        '<div style="padding:6px 10px 2px;font-size:11px;letter-spacing:.5px;opacity:.65">КАК РАБОТАТЬ С ПАНЕЛЬЮ</div>' +
+        '<div style="padding:0 10px 6px;font-size:12px;line-height:1.5;opacity:.85">' +
+        '1. Оставьте «Авто» или выберите консультанта в строке сверху.<br>' +
+        '2. Задайте вопрос в поле внизу — ответ появится в этом окне.<br>' +
+        '3. Голосом — вкладка «Голос», документы — вкладка «Файлы».<br>' +
+        '4. «Проект»: тип объекта, площадь и пожелания — так ответ будет точнее.</div>';
+      faq.style.borderTop = '1px solid rgba(255,255,255,.08)';
+      faq.style.padding = '4px 0';
+      hint = faq;
+    }
+    if (hint){
+      var ta = document.querySelector('textarea');
+      if (ta){
+        var wrap = ta.closest('form') || ta.parentElement;
+        if (wrap && wrap !== hint && !wrap.contains(hint)) wrap.parentNode.insertBefore(hint, wrap);
+      }
+    }
+  }
+  var timer = null;
+  new MutationObserver(function(){
+    clearTimeout(timer); timer = setTimeout(apply, 150);
+  }).observe(document.body, {childList: true, subtree: true});
+  apply();
+})();
+</script><!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(62376103, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/62376103" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </body>
 </html>
