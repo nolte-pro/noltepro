@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://noltepro.ru/sitemap.xml
